@@ -31,7 +31,9 @@ protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILE})
 # -------------------------
 # Library: protocol_handler + generated protobuf
 # -------------------------
-add_library(protocol_handler
+# Static: it's only used by sensorstream_node and isn't installed. Lyrical
+# builds libraries shared by default, which left the node unable to start.
+add_library(protocol_handler STATIC
   src/protocol_handler.cpp
   ${PROTO_SRCS}
 )
