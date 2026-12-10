@@ -43,12 +43,13 @@ target_include_directories(protocol_handler PUBLIC
   ${USBMUXD_INCLUDE_DIRS}
 )
 
+# Plain target_link_libraries rather than ament_target_dependencies, which
+# was deprecated in Kilted and removed in Lyrical. Works on Humble and later.
 target_link_libraries(protocol_handler
   ${Protobuf_LIBRARIES}
   ${USBMUXD_LIBRARIES}
+  rclcpp::rclcpp
 )
-
-ament_target_dependencies(protocol_handler rclcpp)
 
 # -------------------------
 # Executable: sensorstream_node
@@ -68,9 +69,9 @@ target_include_directories(sensorstream_node PRIVATE
 target_link_libraries(sensorstream_node
   protocol_handler
   ${Protobuf_LIBRARIES}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
 )
-
-ament_target_dependencies(sensorstream_node rclcpp sensor_msgs)
 
 # -------------------------
 # Install

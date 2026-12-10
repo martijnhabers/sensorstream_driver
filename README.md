@@ -21,7 +21,7 @@ A ROS 2 driver that streams sensor data from an iPhone running the SensorStream 
 
 ## Requirements
 
-- ROS 2 (Humble or later)
+- ROS 2 Humble, Jazzy or Lyrical (each is built and tested in the [SensorStream](https://github.com/martijnhabers/SensorStream) app's CI)
 - `libprotobuf-dev` and `protobuf-compiler`
 - `libusbmuxd-dev` (libusbmuxd 2.0)
 
@@ -30,6 +30,8 @@ Install dependencies on Ubuntu/Debian:
 ```bash
 sudo apt install libprotobuf-dev protobuf-compiler libusbmuxd-dev
 ```
+
+On Ubuntu 26.04 (Lyrical) also install `libimobiledevice-glue-dev`. libusbmuxd 2.1 needs it, but `libusbmuxd-dev` doesn't pull it in, and CMake then reports `libusbmuxd-2.0` as missing.
 
 ## Building
 
