@@ -31,7 +31,9 @@ protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILE})
 # -------------------------
 # Library: protocol_handler + generated protobuf
 # -------------------------
-add_library(protocol_handler
+# Static: it's only used by sensorstream_node and isn't installed. Lyrical
+# builds libraries shared by default, which left the node unable to start.
+add_library(protocol_handler STATIC
   src/protocol_handler.cpp
   ${PROTO_SRCS}
 )
@@ -43,12 +45,13 @@ target_include_directories(protocol_handler PUBLIC
   ${USBMUXD_INCLUDE_DIRS}
 )
 
+# Plain target_link_libraries rather than ament_target_dependencies, which
+# was deprecated in Kilted and removed in Lyrical. Works on Humble and later.
 target_link_libraries(protocol_handler
   ${Protobuf_LIBRARIES}
   ${USBMUXD_LIBRARIES}
+  rclcpp::rclcpp
 )
-
-ament_target_dependencies(protocol_handler rclcpp)
 
 # -------------------------
 # Executable: sensorstream_node
@@ -68,9 +71,9 @@ target_include_directories(sensorstream_node PRIVATE
 target_link_libraries(sensorstream_node
   protocol_handler
   ${Protobuf_LIBRARIES}
+  rclcpp::rclcpp
+  ${sensor_msgs_TARGETS}
 )
-
-ament_target_dependencies(sensorstream_node rclcpp sensor_msgs)
 
 # -------------------------
 # Install
